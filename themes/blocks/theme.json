@@ -1,0 +1,7 @@
+{
+  "label": "Blocks",
+  "look": "Pixel dirt and grass frame with a wooden sign for captions",
+  "suits": ["minecraft", "hypixel", "bedwars", "skywars", "skyblock", "smp", "hardcore minecraft", "modded minecraft",
+            "roblox", "terraria", "vintage story", "lego"],
+  "caption_top": 790
+}

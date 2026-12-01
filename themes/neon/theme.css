@@ -1,0 +1,28 @@
+/* Neon: asphalt, sunset glow, a road down the join. Suits city, crime and racing games. */
+
+.backdrop {
+  background-color: #17171b;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.78  0 0 0 0 0.78  0 0 0 0 0.84  1.6 0 0 0 -0.78'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+}
+.panel { border: 6px solid; border-image: linear-gradient(135deg, #ff4fb0, #ff9a3c) 1;
+  box-shadow: 0 0 0 5px #0b0b0d, 0 0 34px 8px #ff4fb088; }
+.game { border-image: linear-gradient(315deg, #ff4fb0, #ff9a3c) 1; }
+
+/* the join is a road: yellow centre dashes run out from behind the plaque */
+.join::before, .join::after { content: ""; position: absolute; top: 40px; height: 12px; left: 70px; right: 50%;
+  background: repeating-linear-gradient(90deg, #f6c935 0 70px, #0000 70px 130px); }
+.join::after { left: 50%; right: 70px; transform: scaleX(-1); }
+
+body { --corner: 22px; }
+.corner { display: block; width: 22px; height: 22px; border-radius: 5px;
+  background: linear-gradient(135deg, #fff3b0, #f6c935 45%, #9a6d00); box-shadow: 0 0 10px #f6c93599, 0 2px 3px #000; }
+.corner.jl, .corner.jr { display: none; }
+
+.plaque { background: #0d0d10; color: #fff; border: 4px solid #ff4fb0; border-radius: 44px; padding-left: 16px;
+  box-shadow: 0 0 0 10px #17171b, 0 0 26px 6px #ff4fb099, inset 0 0 14px #ff4fb055; }
+.plaque .badge { border-radius: 50%; }
+
+.cap { background: #0b0b0d; padding: 14px 40px 20px; transform: translateX(-50%) skewX(-6deg);
+  border-bottom: 12px solid; border-image: linear-gradient(90deg, #ff4fb0, #ff9a3c) 1; box-shadow: 0 12px 28px #000c;
+  font: 400 92px/1.1 "Anton", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.cap .on { color: #ff5cb6; }

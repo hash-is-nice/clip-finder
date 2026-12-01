@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- clip-finder draws every frame and caption from this page. The script fills in the {{...}} parts,
+     then Chrome takes a picture of it. A theme never edits this file: it styles these hooks in its
+     own theme.css.
+
+     layer-back      only .backdrop shows (the texture behind the videos)
+     layer-front     everything else, on a see-through background (it sits on top of the videos)
+     layer-captions  only the caption rows show, one row per spoken word -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{base_css}}">
+<link rel="stylesheet" href="{{theme_css}}">
+</head>
+<body class="theme-{{theme}} layer-{{layer}} {{classes}}">
+<div class="frame">
+  <div class="backdrop"></div>
+  <div class="edge-top"></div><div class="edge-bottom"></div>
+  <div class="join"></div>
+  <div class="panel face"></div>
+  <div class="panel game"></div>
+  <i class="corner tl"></i><i class="corner tr"></i>
+  <i class="corner jl"></i><i class="corner jr"></i>
+  <i class="corner bl"></i><i class="corner br"></i>
+  <div class="plaque"><span class="badge" style="--brand:{{brand}};--glyph:{{glyph}}">{{badge}}</span><span class="link"><b>{{prefix}}</b>{{handle}}</span></div>
+</div>
+<div class="rows">{{rows}}</div>
+<script>
+  // a caption that's too wide for the frame gets a smaller font, a step at a time
+  const fit = () => document.querySelectorAll('.cap').forEach(c => {
+    let size = parseFloat(getComputedStyle(c).fontSize), n = 0;
+    while (c.getBoundingClientRect().width > {{cap_fit}} && n++ < 40) c.style.fontSize = (size *= 0.96) + 'px';
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+</script>
+</body></html>

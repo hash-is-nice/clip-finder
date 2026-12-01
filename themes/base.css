@@ -1,0 +1,53 @@
+/* clip-finder: the layout every theme shares. 1080 x 1920, facecam on top, gameplay below.
+   Themes style these pieces in their own theme.css; they don't need to move them. */
+
+@font-face { font-family: "Lilita One"; src: url("../fonts/LilitaOne-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Anton"; src: url("../fonts/Anton-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Gelasio"; src: url("../fonts/Gelasio-wght.ttf"); font-weight: 400 700; font-display: block; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { width: 1080px; --corner: 31px; }
+
+.frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.backdrop { position: absolute; inset: 0; }                 /* the texture behind everything */
+
+/* the two video windows. The videos are placed under these, so a border or inner shadow here sits on top */
+.panel { position: absolute; background: transparent; overflow: hidden; }
+.face { left: 44px; top: 44px; width: 992px; height: 600px; }
+.game { left: 44px; top: 736px; width: 992px; height: 1140px; }
+
+/* spare pieces a theme can switch on and dress up */
+.edge-top, .edge-bottom { position: absolute; left: 0; right: 0; height: 44px; }
+.edge-top { top: 0; } .edge-bottom { bottom: 0; }
+.join { position: absolute; left: 0; right: 0; top: 644px; height: 92px; }      /* the strip between the videos */
+.corner { position: absolute; display: none; transform: translate(-50%, -50%); z-index: 3; }
+.corner.tl { left: var(--corner); top: var(--corner); }
+.corner.tr { left: calc(100% - var(--corner)); top: var(--corner); }
+.corner.jl { left: var(--corner); top: 690px; }
+.corner.jr { left: calc(100% - var(--corner)); top: 690px; }
+.corner.bl { left: var(--corner); top: calc(100% - var(--corner)); }
+.corner.br { left: calc(100% - var(--corner)); top: calc(100% - var(--corner)); }
+
+/* the plaque: platform badge + the creator's link, centred on the join */
+.plaque { position: absolute; left: 50%; top: 690px; transform: translate(-50%, -50%); z-index: 4;
+  height: 84px; padding: 0 36px 0 14px; display: flex; align-items: center; gap: 16px; white-space: nowrap;
+  font: 400 46px "Lilita One", sans-serif; letter-spacing: 1px; color: #fff; background: #111; }
+.plaque .badge { width: 56px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--brand, #444); }
+.plaque .badge svg { width: 36px; height: 36px; fill: var(--glyph, #fff); display: block; }
+.plaque .link { padding-top: 4px; }
+.plaque .link b { opacity: .65; font-weight: inherit; }
+.no-plaque .plaque { display: none; }
+
+/* captions: one row per spoken word, each row cut out and shown at the right moment */
+.row { position: relative; width: 1080px; height: 300px; overflow: hidden; }
+.cap { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 400 80px/1.1 "Lilita One", sans-serif; color: #fff; }
+.cap .on { color: #ffd400; }                                  /* the word being said */
+
+/* which pieces each picture shows */
+.layer-back .frame > :not(.backdrop) { display: none; }
+.layer-front .backdrop { display: none; }
+.layer-captions .frame { display: none; }
+.layer-back .rows, .layer-front .rows { display: none; }

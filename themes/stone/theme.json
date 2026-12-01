@@ -1,0 +1,8 @@
+{
+  "label": "Stone",
+  "look": "Brick frame, rivets and parchment captions",
+  "suits": ["osrs", "runescape", "old school runescape", "rs3", "elden ring", "dark souls", "skyrim",
+            "baldur's gate", "diablo", "path of exile", "world of warcraft", "the witcher", "zelda",
+            "dungeons", "medieval", "kingdom come"],
+  "caption_top": 790
+}

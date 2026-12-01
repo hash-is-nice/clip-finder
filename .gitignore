@@ -1,0 +1,28 @@
+# videos and results never go up
+*.mp4
+*.mov
+*.MOV
+*.m4v
+*.mkv
+*.webm
+*.wav
+*.info.json
+*-listen.json
+*-words.json
+*-clips.json
+*-clips/
+*-clips-*/
+*-preview-*.png
+*-frame-*.jpg
+*-grid-*.png
+*-check-*.png
+test-output/
+
+# local only
+models/
+creators/
+blocklist.txt
+__pycache__/
+.DS_Store
+CLAUDE.md
+docs/

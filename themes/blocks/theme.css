@@ -1,0 +1,16 @@
+/* Blocks: pixel dirt with grass on top, a wooden sign for captions. Suits block-building games.
+   dirt.svg and grass.svg are drawn from scratch (random squares), not taken from any game. */
+
+.backdrop { background: #7a5537 url("dirt.svg"); background-size: 192px 192px; }
+.edge-top { height: 48px; background: url("grass.svg"); background-size: 192px 48px; }
+
+.panel { border: 8px solid; border-color: #2a1c10 #c09a70 #c09a70 #2a1c10; box-shadow: 0 0 0 4px #1d140c; }
+
+.plaque { height: 88px; background: #c6c6c6; color: #2b2b2b; border: 6px solid; border-color: #fff #555 #555 #fff;
+  border-radius: 0; box-shadow: 0 0 0 4px #111, 0 8px 0 4px #0006; }
+.plaque .badge { border-radius: 0; }
+
+.cap { padding: 16px 40px 20px; border: 8px solid #3d2a16; box-shadow: 0 0 0 4px #1d140c, 0 12px 0 0 #0005;
+  background: repeating-linear-gradient(0deg, #74522e 0 40px, #5d4124 40px 44px);
+  font: 400 78px/1.1 "Lilita One", sans-serif; letter-spacing: 1px; color: #fff; text-shadow: 5px 5px 0 #2a1c10; }
+.cap .on { color: #ffe14a; }

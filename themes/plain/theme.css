@@ -1,0 +1,16 @@
+/* Plain: the fallback when no game matches. Dark, rounded, quiet. A good one to copy for a new theme. */
+
+.backdrop { background: #0e0e10; }
+
+/* rounded windows: the ring of shadow fills the corners the square video would poke out of */
+.panel { border-radius: 30px; }
+.panel::after { content: ""; position: absolute; inset: 0; border-radius: 30px;
+  box-shadow: 0 0 0 60px #0e0e10, inset 0 0 0 3px #ffffff24; }
+
+.plaque { background: #1b1b1f; color: #fff; border-radius: 44px; padding-left: 16px;
+  box-shadow: 0 0 0 3px #ffffff24, 0 0 0 12px #0e0e10; }
+.plaque .badge { border-radius: 50%; }
+
+.cap { font: 400 88px/1.1 "Lilita One", sans-serif; letter-spacing: 1px; color: #fff; padding: 10px 30px;
+  -webkit-text-stroke: 16px #0e0e10; paint-order: stroke fill; }
+.cap .on { color: #ffd400; }
